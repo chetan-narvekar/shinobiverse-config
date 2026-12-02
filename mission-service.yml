@@ -1,1 +1,67 @@
 # Config for Mission Service
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: ${MISSION_DB_URL:jdbc:postgresql://localhost:5434/mission_db}
+    username: ${MISSION_DB_USERNAME:mission_user}
+    password: ${MISSION_DB_PASSWORD:mission_local_password}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+
+security:
+  jwt:
+    secret: ${JWT_SECRET_BASE64:Py+iM0RLDoelxAJ3SZxL5L1z7jujb2WFzT6WfLp08AY}
+    issuer: shinobiverse-auth
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        registerHealthIndicator: true
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 5
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 2
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        ignoreExceptions:
+          - feign.FeignException$NotFound
+
+  retry:
+    instances:
+      shinobiLookup:
+        maxAttempts: 5
+        waitDuration: 1s
+        retryExceptions:
+          - com.shinobiverse.mission_service.exception.ShinobiServiceUnavailableException
+
+        ignoreExceptions:
+          - com.shinobiverse.mission_service.exception.ResourceNotFoundException
+          - io.github.resilience4j.circuitbreaker.CallNotPermittedException
+
+  bulkhead:
+    instances:
+      shinobiService:
+        maxConcurrentCalls: 3
+        maxWaitDuration: 0ms
+
+  ratelimiter:
+    instances:
+      shinobiLookup:
+        limitForPeriod: 5
+        limitRefreshPeriod: 10s
+        timeoutDuration: 0s
