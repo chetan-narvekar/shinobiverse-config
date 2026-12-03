@@ -24,3 +24,7 @@ security:
   jwt:
     secret: "Py+iM0RLDoelxAJ3SZxL5L1z7jujb2WFzT6WfLp08AY"
     issuer: shinobiverse-auth
+
+shinobi:
+  feature:
+    message: "First message from Config Server"
