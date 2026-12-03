@@ -4,6 +4,12 @@ server:
   port: 8081
 
 spring:
+
+   data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      
   datasource:
     url: ${SHINOBI_DB_URL:jdbc:postgresql://localhost:5433/shinobi_db}
     username: ${SHINOBI_DB_USERNAME:shinobi_user}
@@ -21,3 +27,4 @@ security:
   jwt:
     secret: ${JWT_SECRET_BASE64:Py+iM0RLDoelxAJ3SZxL5L1z7jujb2WFzT6WfLp08AY}
     issuer: shinobiverse-auth
+    
