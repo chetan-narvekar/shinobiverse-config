@@ -1,1 +1,34 @@
 # Config for api gateway
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: auth-service
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/api/auth/**
+
+            - id: shinobi-service
+              uri: lb://SHINOBI-SERVICE
+              predicates:
+                - Path=/api/shinobis/**
+
+            - id: mission-service
+              uri: lb://MISSION-SERVICE
+              predicates:
+                - Path=/api/missions/**
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6380}
+
+security:
+  jwt:
+    secret: ${JWT_SECRET_BASE64:Py+iM0RLDoelxAJ3SZxL5L1z7jujb2WFzT6WfLp08AY}
+    issuer: shinobiverse-auth
