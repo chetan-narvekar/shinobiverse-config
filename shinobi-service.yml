@@ -1,35 +1,30 @@
 # # Config for Shinobi service
 
-# server:
-#   port: 8081
-
-# spring:
-
-#    data:
-#     redis:
-#       host: ${REDIS_HOST:localhost}
-#       port: ${REDIS_PORT:6379}
-      
-#   datasource:
-#     url: ${SHINOBI_DB_URL:jdbc:postgresql://localhost:5433/shinobi_db}
-#     username: ${SHINOBI_DB_USERNAME:shinobi_user}
-#     password: ${SHINOBI_DB_PASSWORD:shinobi_password}
-
-#   jpa:
-#     hibernate:
-#       ddl-auto: update
-#     show-sql: true
-#     properties:
-#       hibernate:
-#         format_sql: true
-
-# security:
-#   jwt:
-#     secret: ${JWT_SECRET_BASE64:Py+iM0RLDoelxAJ3SZxL5L1z7jujb2WFzT6WfLp08AY}
-#     issuer: shinobiverse-auth
-    
 server:
   port: 8081
 
-test:
-  message: hello-from-config-server
+spring:
+
+   data:
+    redis:
+      host: localhost
+      port: 6379
+      
+  datasource:
+    url: jdbc:postgresql://localhost:5433/shinobi_db
+    username: shinobi_user
+    password: shinobi_password
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+security:
+  jwt:
+    secret: Py+iM0RLDoelxAJ3SZxL5L1z7jujb2WFzT6WfLp08AY
+    issuer: shinobiverse-auth
+ 
