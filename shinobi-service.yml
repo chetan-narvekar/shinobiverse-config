@@ -1,15 +1,12 @@
-# # Config for Shinobi service
-
 server:
   port: 8081
 
 spring:
-
-   data:
+  data:
     redis:
       host: localhost
       port: 6379
-      
+
   datasource:
     url: jdbc:postgresql://localhost:5433/shinobi_db
     username: shinobi_user
@@ -25,6 +22,5 @@ spring:
 
 security:
   jwt:
-    secret: Py+iM0RLDoelxAJ3SZxL5L1z7jujb2WFzT6WfLp08AY
+    secret: "Py+iM0RLDoelxAJ3SZxL5L1z7jujb2WFzT6WfLp08AY"
     issuer: shinobiverse-auth
- 
