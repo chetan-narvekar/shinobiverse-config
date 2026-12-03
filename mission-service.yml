@@ -7,7 +7,7 @@ spring:
     url: ${MISSION_DB_URL:jdbc:postgresql://localhost:5434/mission_db}
     username: ${MISSION_DB_USERNAME:mission_user}
     password: ${MISSION_DB_PASSWORD:mission_local_password}
-
+    driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
       ddl-auto: update
@@ -15,7 +15,10 @@ spring:
     properties:
       hibernate:
         format_sql: true
-
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6380}
   cloud:
     openfeign:
       circuitbreaker:
@@ -23,7 +26,7 @@ spring:
 
 security:
   jwt:
-    secret: ${JWT_SECRET_BASE64:Py+iM0RLDoelxAJ3SZxL5L1z7jujb2WFzT6WfLp08AY}
+    secret: ${JWT_SECRET_BASE64:"Py+iM0RLDoelxAJ3SZxL5L1z7jujb2WFzT6WfLp08AY"}
     issuer: shinobiverse-auth
 
 resilience4j:
