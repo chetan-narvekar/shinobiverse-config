@@ -23,6 +23,11 @@ spring:
               predicates:
                 - Path=/api/missions/**
 
+            - id: team-service
+              uri: lb://TEAM-SERVICE
+              predicates:
+                - Path=/api/teams/**
+
   data:
     redis:
       host: ${REDIS_HOST:localhost}
