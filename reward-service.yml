@@ -3,6 +3,13 @@ server:
   port: 8085
 
 spring:
+  kafka:
+    consumer:
+      group-id: reward-service
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
   datasource:
     url: ${REWARD_DB_URL:jdbc:postgresql://localhost:5436/reward_db}
     username: ${REWARD_DB_USERNAME:reward_user}
