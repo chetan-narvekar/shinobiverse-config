@@ -11,6 +11,8 @@ spring:
       enable-auto-commit: false
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: record
   datasource:
     url: ${REWARD_DB_URL:jdbc:postgresql://localhost:5437/reward_db}
     username: ${REWARD_DB_USERNAME:reward_user}
