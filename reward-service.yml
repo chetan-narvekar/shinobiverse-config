@@ -12,7 +12,7 @@ spring:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
   datasource:
-    url: ${REWARD_DB_URL:jdbc:postgresql://localhost:5436/reward_db}
+    url: ${REWARD_DB_URL:jdbc:postgresql://localhost:5437/reward_db}
     username: ${REWARD_DB_USERNAME:reward_user}
     password: ${REWARD_DB_PASSWORD:reward_local_password}
     driver-class-name: org.postgresql.Driver
