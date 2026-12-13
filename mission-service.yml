@@ -3,6 +3,15 @@ server:
   port: 8082
 
 spring:
+  kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 10
+      properties:
+        enable.idempotence: true
+        max.in.flight.requests.per.connection: 5
   datasource:
     url: ${MISSION_DB_URL:jdbc:postgresql://localhost:5434/mission_db}
     username: ${MISSION_DB_USERNAME:mission_user}
