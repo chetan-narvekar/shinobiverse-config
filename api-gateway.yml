@@ -28,6 +28,11 @@ spring:
               predicates:
                 - Path=/api/teams/**
 
+            - id: reward-service
+              uri: lb://REWARD-SERVICE
+              predicates:
+                - Path=/api/rewards/**
+
   data:
     redis:
       host: ${REDIS_HOST:localhost}
