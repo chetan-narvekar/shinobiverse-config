@@ -42,3 +42,11 @@ security:
   jwt:
     secret: ${JWT_SECRET_BASE64:Py+iM0RLDoelxAJ3SZxL5L1z7jujb2WFzT6WfLp08AY}
     issuer: shinobiverse-auth
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+    export:
+      zipkin:
+        endpoint: http://localhost:9411/api/v2/spans
