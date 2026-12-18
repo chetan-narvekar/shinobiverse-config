@@ -39,4 +39,4 @@ management:
 
   metrics:
     tags:
-      application: reward-service
+      application: team-service
