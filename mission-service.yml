@@ -91,4 +91,4 @@ management:
 
   metrics:
     tags:
-      application: reward-service
+      application: mission-service
