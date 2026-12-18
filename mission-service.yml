@@ -31,6 +31,8 @@ spring:
       port: ${REDIS_PORT:6380}
   cloud:
     openfeign:
+      micrometer:
+        enabled: true
       circuitbreaker:
         enabled: true
 
