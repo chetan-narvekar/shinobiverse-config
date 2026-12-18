@@ -30,6 +30,13 @@ shinobi:
     message: "SS shas mastdskhbckjfcneewqed Sage Mode!"
 
 management:
+
+  tracing:
+    sampling:
+      probability: 1.0
+    export:
+      zipkin:
+        endpoint: http://localhost:9411/api/v2/spans
   endpoints:
     web:
       exposure:
