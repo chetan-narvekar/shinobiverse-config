@@ -42,4 +42,4 @@ management:
 
   metrics:
     tags:
-      application: reward-service
+      application: auth-service
